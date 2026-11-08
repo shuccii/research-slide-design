@@ -31,11 +31,13 @@ Claude Code / Codex などの AI エージェントがそのまま読める形(D
 
 PDF: [16:9](examples/out/sample_16x9.pdf) / [4:3](examples/out/sample_4x3.pdf)
 
-### 派生レイアウト 6 種
+レイアウトは基本 10 種(表紙・文献一覧を含む)と派生 8 種の計 18 種。`layouts/` の 19 ファイルのうち、[ratios.md](layouts/ratios.md) は比率ごとの組み分けをまとめた共通ガイド。
 
-比較・検証・考察に使う構成。基本 10 種との選び分けは [ガイド](guides/layout-selection.md)。16:9 と 4:3 の両方で作る。
+### 派生レイアウト 8 種
 
-![派生レイアウト 6 種](docs/layout-gallery/contact-sheet.png)
+比較・検証・考察や、発表の構成を伝えるための見本 9 枚(目次と章扉は同じ仕様の 2 例)。基本 10 種との選び分けは [ガイド](guides/layout-selection.md)。16:9 と 4:3 の両方で作る。
+
+![派生レイアウト 8 種](docs/layout-gallery/contact-sheet.png)
 
 [PDF 16:9](examples/out/layout_gallery/layout_gallery_16x9.pdf) / [PowerPoint 16:9](examples/out/layout_gallery/layout_gallery_16x9.pptx) / [PowerPoint 4:3](examples/out/layout_gallery/layout_gallery_4x3.pptx) / [生成スクリプト](examples/build_layout_gallery.py)
 
@@ -59,14 +61,15 @@ research-slide-design/
 │   ├── tables.json            色なし・黒罫線の表(最大 5 × 5)
 │   ├── charts.json            グラフの様式
 │   └── citation.json          引用・出典欄・文献表の書式(ACS 風)
-├── layouts/                   16 種のページ構成(16:9 と 4:3 の両方)+比率ごとの組み分け
+├── layouts/                   18 種のページ構成(16:9 と 4:3 の両方)+比率ごとの組み分け
 │   ├── cover.md  figure-notes.md  two-figures.md  figure-table.md  comparison-table.md
 │   ├── method.md  equation.md  key-numbers.md  summary.md  references.md
 │   ├── matched-comparison.md  small-multiples.md  overview-detail.md
 │   ├── ablation.md  error-diagnosis.md  evidence-next.md
+│   ├── agenda-section.md  hypothesis-validation.md
 │   └── ratios.md
 ├── guides/                    使い方の手引き
-│   ├── layout-selection.md    基本 10 種と派生 6 種の選び分け
+│   ├── layout-selection.md    基本 10 種と派生 8 種の選び分け
 │   ├── use-cases.md           学会発表・研究紹介・進捗報告の組み方、ユーザビリティ
 │   ├── figures.md             図の作成フロー(模式図 SVG / matplotlib)
 │   ├── equations.md           LaTeX の書き方・変換・取り出し
@@ -78,7 +81,7 @@ research-slide-design/
 │   ├── latex_eq.py            LaTeX → PowerPoint ネイティブ数式(--convert / --extract)
 │   └── contrast.py            色のコントラスト比の検査(WCAG 2.x)
 ├── examples/
-│   ├── build_layout_gallery.py  派生レイアウト 6 種の見本(16:9 と 4:3)
+│   ├── build_layout_gallery.py  派生レイアウト 8 種の見本(16:9 と 4:3)
 │   ├── build_sample.py        見本デッキ(8 枚、16:9 と 4:3)を作る
 │   ├── overview_figure.py     模式図(SVG)の見本。docs/ の図を作る
 │   └── out/                   sample_16x9 / sample_4x3 の .pptx / .pdf
@@ -98,9 +101,10 @@ research-slide-design/
 uv run --no-project --with python-pptx --with lxml --with latex2mathml \
   --with matplotlib --with numpy --with scikit-learn python examples/build_sample.py
 
-# 派生レイアウト 6 種の見本を作る(16:9 と 4:3)
+# 派生レイアウト 8 種の見本を作る(16:9 と 4:3)
 uv run --no-project --with python-pptx --with lxml --with matplotlib --with numpy \
   python examples/build_layout_gallery.py
+# 各ページの PNG も出力する場合は末尾に --png を追加(macOS + PowerPoint)。
 
 # 見本を PDF 化する(macOS + PowerPoint)
 scripts/pptx2pdf.sh examples/out/layout_gallery/layout_gallery_16x9.pptx examples/out/layout_gallery/layout_gallery_16x9.pdf

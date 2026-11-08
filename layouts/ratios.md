@@ -25,5 +25,7 @@
 | [ablation](ablation.md) | 3:3 | 2:2 |
 | [error-diagnosis](error-diagnosis.md) | 4:2 | 2:2 |
 | [evidence-next](evidence-next.md) | 全幅 | 全幅(4 列。文は短く) |
+| [agenda-section](agenda-section.md) | 3:3(左から最大 3 章ずつ) | 2:2(左から最大 3 章ずつ) |
+| [hypothesis-validation](hypothesis-validation.md) | 全幅(項目名と計画の 2 列) | 全幅(項目名と計画の 2 列) |
 
 python-pptx では `Deck("16:9")` が 13.333 × 7.5 in、`Deck("4:3")` が 10 × 7.5 in にする。`latex_eq.py` はどちらの比率でもそのまま使える(位置は in で渡す)。

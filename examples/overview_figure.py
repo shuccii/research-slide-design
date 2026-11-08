@@ -64,7 +64,7 @@ NODES = [
     ("入力", ["依頼(slide-brief)", "データ・図の元", "文献(DOI・URL)"], "ink"),
     ("読む", ["AGENTS.md", "DESIGN.md", "guides/"], "ink"),
     ("値を取る", ["tokens/*.json", "色・文字・余白", "表・引用・図"], "accent"),
-    ("組む", ["lib/research_deck.py", "layouts/ の 16 種", "tools/latex_eq.py"], "ink"),
+    ("組む", ["lib/research_deck.py", "layouts/ の仕様", "tools/latex_eq.py"], "ink"),
     ("確かめる", ["PDF → PNG で目視", "contrast.py", "納品前チェック"], "ink"),
 ]
 FLOW = [(0, 1), (1, 2), (2, 3), (3, 4)]

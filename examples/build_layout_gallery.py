@@ -1,12 +1,15 @@
-"""派生レイアウト 6 種の見本を 16:9 と 4:3 で作る。全数値は配置確認用の架空データ(研究結果ではない)。
+"""派生レイアウト 8 種の見本を 16:9 と 4:3 で作る。全数値は配置確認用の架空データ(研究結果ではない)。
 
     uv run --no-project --with python-pptx --with lxml --with latex2mathml --with matplotlib --with numpy \\
         python examples/build_layout_gallery.py
 
 出力: examples/out/layout_gallery/layout_gallery_{16x9,4x3}.pptx。警告が 1 件でもあれば止まる。
+--png を指定すると各ページを PNG に書き出す(macOS + PowerPoint)。
 """
+import argparse
 import json
 import os
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -165,12 +168,65 @@ def build(ratio):
     q = [("今回の相談: 次の検証を一つ選び、判断基準を決める", "To discuss: choose one next step and its criterion")]
     s.text(xx, s.top + s.last_table_h + 0.3, w, measure(q, "body", w), q, "body")
 
-    path = d.save(O / f"layout_gallery_{tag}.pptx", "派生レイアウト 6 種(見本)", strict=True)
+    # 07–08 agenda-section (目次と章扉)
+    chapters = [
+        ("研究背景", "Background"),
+        ("研究の問い", "Research question"),
+        ("検証計画", "Validation plan"),
+        ("実験手順", "Procedure"),
+        ("評価方法", "Evaluation"),
+        ("今後の予定", "Next steps"),
+    ]
+    for current, title, message in [
+        (None, ("目次", "Outline"), ("発表全体の流れ", "Talk outline")),
+        (2, ("章扉", "Section"), ("現在の章は「検証計画」", "Current section: Validation plan")),
+    ]:
+        purpose = "目次" if current is None else "章扉"
+        s = slide("agenda-section", title, message, purpose)
+        for index, (ja, en) in enumerate(chapters):
+            column, row = divmod(index, 3)
+            xx, w = s.col(column * half, half)
+            item = (f"{index + 1}. {ja}", en)
+            style = "heading" if index == current else "body"
+            col = "ink" if current is None or index == current else "ink-sub"
+            h = measure(item, style, w)
+            gap = d.spacing["spacing_scale_in"]["m"]
+            pitch = measure(item, "body", w) + gap
+            s.text(xx, s.top + row * pitch, w, h, item, style, col=col)
+
+    # 09 hypothesis-validation
+    s = slide("hypothesis-validation", ("補正で予測誤差が下がるかを検証する", "Test whether correction lowers prediction error"),
+              ("同じ評価データを使い、判定基準を先に決める", "Set the rule before testing on the same data"), "仮説と支持・棄却条件を対応づける")
+    xx, w = s.col(0, N)
+    s.table(xx, s.top, w, [
+        [("項目", "Item"), ("検証計画", "Plan")],
+        [("仮説", "Hypothesis"), ("補正で予測誤差が下がる", "Correction lowers prediction error")],
+        [("比較対象", "Comparison"), ("補正ありと補正なし(同じ評価データ)", "With vs. without correction (same test set)")],
+        [("判定指標", "Metric"), ("二乗平均平方根誤差 [V] (小さいほどよい)", "Root mean square error [V] (lower is better)")],
+        [("判定基準", "Decision rule"), ("誤差が 0.05 V 以上減れば支持、未満なら棄却", "Drop ≥0.05 V: support. Else: reject.")],
+    ], col_widths=[w * 0.25, w * 0.75], align=["l", "l"])
+
+    path = d.save(O / f"layout_gallery_{tag}.pptx", "派生レイアウト 8 種(見本)", strict=True)
     (O / "layout-manifest.json").write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(path)
+    print(path, flush=True)
+    return path
 
 
-for r in ("16:9", "4:3"):
-    build(r)
-(O / "sample-data.json").write_text(json.dumps({"x": x.tolist(), "truth": truth.tolist(), "prediction_a": predA.tolist(),
-                                                 "prediction_b": predB.tolist()}, ensure_ascii=False, indent=2), encoding="utf-8")
+def render_png(path, tag):
+    with tempfile.TemporaryDirectory() as work:
+        pdf = O / f"{path.stem}.pdf" if tag == "16x9" else Path(work) / f"{path.stem}.pdf"
+        subprocess.run([R / "scripts" / "pptx2pdf.sh", path, pdf], check=True)
+        subprocess.run(["swift", R / "scripts" / "pdf2png.swift", pdf, O / f"png_{tag}"], check=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--png", action="store_true", help="PowerPoint で PDF を作り、各ページを PNG に書き出す")
+    args = parser.parse_args()
+
+    for ratio, tag in [("16:9", "16x9"), ("4:3", "4x3")]:
+        path = build(ratio)
+        if args.png:
+            render_png(path, tag)
+    (O / "sample-data.json").write_text(json.dumps({"x": x.tolist(), "truth": truth.tolist(), "prediction_a": predA.tolist(),
+                                                     "prediction_b": predB.tolist()}, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -8,7 +8,7 @@
 2. 依頼を `guides/slide-brief.md` の書式に落とす。用途ごとの構成は `guides/use-cases.md`。**出典・数値がそろっていない欄は推測せず質問する。**
 3. 比率は指定がなければ **16:9**(6 カラム、`tokens/spacing-16x9.json`)。4:3 は 4 カラム(`tokens/spacing.json`)。組み分けは `layouts/ratios.md`。
 4. 値は `tokens/*.json` から取る。色・文字サイズ・余白を自分で決めたり直書きしたりしない。
-5. ページ構成は `layouts/` の 16 種(基本 10 種+派生 6 種、どれも両方の比率で使える)から選ぶ。1 枚の要素は 3 つまで。選び分けは `guides/layout-selection.md`、見本は `examples/build_layout_gallery.py`。
+5. ページ構成は `layouts/` の 18 種(基本 10 種+派生 8 種、どれも両方の比率で使える)から選ぶ。1 枚の要素は 3 つまで。選び分けは `guides/layout-selection.md`、見本は `examples/build_layout_gallery.py`。
 6. 図は `guides/figures.md` の流れで作る(グラフは matplotlib + `lib/research.mplstyle`、模式図は SVG)。数値はデータから計算する。
 7. 組むときは `lib/research_deck.py`(`Deck` / `Slide`)を使う。文字は (日本語, 英語訳) の組で渡す。`deck.save(..., strict=True)` で警告(はみ出し・本文下端超え・英語訳の長すぎ)を 0 件にする。見本は `examples/build_sample.py`。
 8. 数式は LaTeX で書き、`Slide.equation()`(`tools/latex_eq.py`)で入れる(`guides/equations.md`)。

@@ -40,4 +40,4 @@
 
 ## 追加レイアウトを選ぶ
 
-詳細は [レイアウトの選び分け](layout-selection.md)。学会の結果比較には `matched-comparison`、局所の説明には `overview-detail`。進捗報告の検証には `ablation` と `error-diagnosis`、相談事項の整理には `evidence-next`。多条件を同時に見る場合は `small-multiples` を使う。派生 6 種も 16:9 と 4:3 の両方で使える。
+詳細は [レイアウトの選び分け](layout-selection.md)。学会の結果比較には `matched-comparison`、局所の説明には `overview-detail`。進捗報告の検証には `ablation` と `error-diagnosis`、相談事項の整理には `evidence-next`。多条件を同時に見る場合は `small-multiples` を使う。派生 8 種も 16:9 と 4:3 の両方で使える。

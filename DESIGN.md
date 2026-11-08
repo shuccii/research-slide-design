@@ -118,7 +118,7 @@
 
 ## レイアウト
 
-`layouts/` の 16 種。基本 10 種: cover / figure-notes / two-figures / figure-table / comparison-table / method / equation / key-numbers / summary / references。派生 6 種: matched-comparison / small-multiples / overview-detail / ablation / error-diagnosis / evidence-next。すべて 16:9 と 4:3 の両方で使える。比率ごとの組み分けは `layouts/ratios.md`、選び分けは `guides/layout-selection.md`。
+`layouts/` の 18 種。基本 10 種: cover / figure-notes / two-figures / figure-table / comparison-table / method / equation / key-numbers / summary / references。派生 8 種: matched-comparison / small-multiples / overview-detail / ablation / error-diagnosis / evidence-next / agenda-section / hypothesis-validation。すべて 16:9 と 4:3 の両方で使える。比率ごとの組み分けは `layouts/ratios.md`、選び分けは `guides/layout-selection.md`。
 
 ## 納品前チェック
 

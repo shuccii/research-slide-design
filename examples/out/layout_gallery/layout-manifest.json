@@ -28,5 +28,20 @@
     "id": "evidence-next",
     "title": "結論・根拠・限界・次の検証",
     "purpose": "研究MTGの判断、考察、追加実験の相談に使う"
+  },
+  {
+    "id": "agenda-section",
+    "title": "目次",
+    "purpose": "目次"
+  },
+  {
+    "id": "agenda-section",
+    "title": "章扉",
+    "purpose": "章扉"
+  },
+  {
+    "id": "hypothesis-validation",
+    "title": "補正で予測誤差が下がるかを検証する",
+    "purpose": "仮説と支持・棄却条件を対応づける"
   }
 ]
